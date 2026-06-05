@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShouGames | Indie Game & App Developer</title>
+  <meta name="description" content="ShouGamesは、個人開発者によるミニゲーム・実験的アプリの制作名義です。現在、10本プレイ可能なプロトタイプ版 MINIMAL WORKS 100 を開発しています。">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-[#0d1117] text-zinc-100 antialiased">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_18%_0%,rgba(56,189,248,0.16),transparent_34rem),radial-gradient(circle_at_86%_8%,rgba(16,185,129,0.12),transparent_30rem),linear-gradient(180deg,#0d1117,#111827_48%,#0d1117)]"></div>
+
+  <header class="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:py-12">
+    <nav class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <a href="./index.html" class="text-sm font-black tracking-[0.24em] text-emerald-300">SHOUGAMES</a>
+      <div class="flex items-center gap-4 text-sm text-zinc-400">
+        <a class="hover:text-sky-300" href="#works">Works</a>
+        <a class="hover:text-sky-300" href="#support">Support</a>
+        <a class="hover:text-sky-300" href="./privacy.html">Privacy</a>
+        <a class="hover:text-sky-300" href="./terms.html">Terms</a>
+      </div>
+    </nav>
+
+    <section class="grid gap-10 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+      <div>
+        <p class="mb-4 inline-flex rounded-full border border-sky-300/25 bg-sky-300/10 px-3 py-1 text-xs font-bold text-sky-200">
+          Independent game & app developer
+        </p>
+        <h1 class="max-w-4xl text-5xl font-black leading-[0.96] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          Small games.<br>
+          Clear rules.<br>
+          Local-first tools.
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+          ShouGamesは、個人開発者によるミニゲーム・実験的アプリの制作名義です。
+          派手な世界観よりも、1分で触れて、手ざわりが残る小さな体験を作っています。
+        </p>
+      </div>
+
+      <div class="rounded-lg border border-white/10 bg-white/[0.045] p-5 shadow-2xl shadow-black/25">
+        <p class="text-sm font-black text-emerald-300">制作方針</p>
+        <dl class="mt-5 grid gap-4">
+          <div class="border-l-2 border-sky-300/70 pl-4">
+            <dt class="font-bold text-white">極小ルール</dt>
+            <dd class="mt-1 text-sm leading-6 text-zinc-400">説明を読まなくても、触れば意味がわかるゲーム。</dd>
+          </div>
+          <div class="border-l-2 border-emerald-300/70 pl-4">
+            <dt class="font-bold text-white">ローカル完結</dt>
+            <dd class="mt-1 text-sm leading-6 text-zinc-400">スコアやログは端末内保存を基本に、過剰な外部送信を避ける。</dd>
+          </div>
+          <div class="border-l-2 border-zinc-500/70 pl-4">
+            <dt class="font-bold text-white">身体性と知覚</dt>
+            <dd class="mt-1 text-sm leading-6 text-zinc-400">AIでは代替しにくい、人間の感覚・反射・癖を遊びにする。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
+    <section id="works" class="py-8">
+      <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="text-sm font-bold text-sky-300">Works</p>
+          <h2 class="mt-2 text-3xl font-black text-white">公開・開発中の作品</h2>
+        </div>
+        <p class="max-w-xl text-sm leading-6 text-zinc-400">
+          ここには、今後リリースするゲームやアプリを追加していきます。
+        </p>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <article class="group rounded-lg border border-emerald-300/25 bg-emerald-300/[0.055] p-6 transition hover:-translate-y-1 hover:border-emerald-300/60">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <span class="rounded-md border border-emerald-300/30 bg-emerald-300/10 px-3 py-1 text-xs font-black text-emerald-200">Featured</span>
+            <span class="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">Android / Flutter</span>
+          </div>
+          <h3 class="text-2xl font-black text-white">MINIMAL WORKS 100</h3>
+          <p class="mt-3 text-sm leading-7 text-zinc-300">
+            人間の身体性・知覚と、極限まで単純なルールを題材にした100個のミニアプリ・ゲーム集。
+            現在のプロトタイプ版では、身体性カテゴリの10本をプレイできます。
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-md bg-sky-300/10 px-2 py-1 text-xs font-semibold text-sky-200">#100in1</span>
+            <span class="rounded-md bg-sky-300/10 px-2 py-1 text-xs font-semibold text-sky-200">#10本プレイ可能</span>
+            <span class="rounded-md bg-sky-300/10 px-2 py-1 text-xs font-semibold text-sky-200">#身体性</span>
+            <span class="rounded-md bg-sky-300/10 px-2 py-1 text-xs font-semibold text-sky-200">#ローカル完結</span>
+          </div>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a href="./minimal-works-100.html" class="inline-flex items-center justify-center rounded-lg bg-emerald-300 px-4 py-3 text-sm font-black text-[#0d1117] transition hover:bg-emerald-200">
+              作品ページを見る
+            </a>
+            <a href="#support" class="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-bold text-zinc-200 transition hover:border-sky-300/50 hover:text-sky-200">
+              サポートを見る
+            </a>
+          </div>
+        </article>
+
+        <article class="rounded-lg border border-white/10 bg-white/[0.04] p-6">
+          <span class="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-black text-zinc-400">Next</span>
+          <h3 class="mt-5 text-2xl font-black text-white">Coming Soon</h3>
+          <p class="mt-3 text-sm leading-7 text-zinc-400">
+            次の小さな作品を準備中です。実験、ログツール、1タップゲームなど、個人開発らしい軽さで増やしていきます。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="support" class="mt-12 grid gap-4 lg:grid-cols-3">
+      <div class="lg:col-span-1">
+        <p class="text-sm font-bold text-sky-300">Support</p>
+        <h2 class="mt-2 text-3xl font-black text-white">サポート</h2>
+        <p class="mt-3 text-sm leading-7 text-zinc-400">
+          不具合、要望、ストア掲載用の確認事項はこちらから確認できます。
+        </p>
+      </div>
+
+      <div class="grid gap-4 lg:col-span-2 sm:grid-cols-2">
+        <a href="./privacy.html" class="rounded-lg border border-white/10 bg-white/[0.04] p-5 transition hover:border-sky-300/50">
+          <h3 class="font-black text-white">Privacy Policy</h3>
+          <p class="mt-2 text-sm leading-6 text-zinc-400">ShouGames提供アプリのデータ取り扱い方針。</p>
+        </a>
+        <a href="./terms.html" class="rounded-lg border border-white/10 bg-white/[0.04] p-5 transition hover:border-sky-300/50">
+          <h3 class="font-black text-white">Terms of Service</h3>
+          <p class="mt-2 text-sm leading-6 text-zinc-400">利用条件、安全上の注意、免責事項。</p>
+        </a>
+        <div class="rounded-lg border border-amber-300/30 bg-amber-300/10 p-5 sm:col-span-2">
+          <h3 class="font-black text-amber-100">Contact</h3>
+          <p class="mt-2 text-sm leading-6 text-amber-100/80">
+            公開前に、ここへ有効なサポート用メールアドレスを掲載してください。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 px-5 py-8 text-sm text-zinc-500 sm:px-8">
+    <div class="mx-auto flex max-w-6xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <span id="year"></span> ShouGames. Personal indie development.</p>
+      <div class="flex gap-4">
+        <a class="hover:text-sky-300" href="./minimal-works-100.html">MINIMAL WORKS 100</a>
+        <a class="hover:text-sky-300" href="./privacy.html">Privacy</a>
+        <a class="hover:text-sky-300" href="./terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

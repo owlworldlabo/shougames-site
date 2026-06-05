@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINIMAL WORKS 100 | ShouGames</title>
+  <meta name="description" content="MINIMAL WORKS 100は、100個の極小アプリ・ゲームを収録予定のプロトタイプです。初期版では身体性・知覚カテゴリの10本をプレイできます。">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-[#0d1117] text-zinc-100 antialiased">
+  <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.16),transparent_34rem),radial-gradient(circle_at_top_right,rgba(16,185,129,0.12),transparent_30rem),linear-gradient(180deg,#0d1117,#111827_52%,#0d1117)]"></div>
+
+  <header class="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:py-14">
+    <nav class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <a href="./index.html" class="text-sm font-black tracking-[0.24em] text-emerald-300">SHOUGAMES</a>
+      <div class="flex items-center gap-3 text-sm text-zinc-400">
+        <a class="hover:text-sky-300" href="./privacy.html">Privacy</a>
+        <a class="hover:text-sky-300" href="./terms.html">Terms</a>
+      </div>
+    </nav>
+
+    <section class="grid gap-8 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="mb-4 inline-flex rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-bold text-emerald-200">
+          Prototype / 10 playable apps / local-first
+        </p>
+        <h1 class="max-w-4xl text-5xl font-black leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
+          MINIMAL<br class="hidden sm:block"> WORKS 100
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-8 text-zinc-300 sm:text-lg">
+          AIには代替できない人間の身体性・知覚を突くアプリと、ルールが極限までシンプルな単純ゲームの100本ノック。現在のプロトタイプ版では、身体性・知覚カテゴリの10本をプレイできます。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
+        <span class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200">サーバーレス</span>
+        <span class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200">ローカル完結</span>
+        <span class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200">SQLite互換</span>
+        <span class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200">10本実装済み</span>
+        <span class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200">極小ルール</span>
+        <span class="rounded-lg border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-zinc-200">オフライン重視</span>
+      </div>
+    </section>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-5 pb-20 sm:px-8">
+    <section class="sticky top-0 z-20 -mx-5 border-y border-white/10 bg-[#0d1117]/90 px-5 py-4 backdrop-blur-xl sm:-mx-8 sm:px-8">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div id="filterBar" class="flex gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible"></div>
+        <label class="relative block min-w-0 lg:w-80">
+          <span class="sr-only">アプリを検索</span>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="キーワード検索"
+            class="w-full rounded-lg border border-white/10 bg-white/[0.06] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-500 focus:border-sky-300/70 focus:ring-2 focus:ring-sky-300/20"
+          >
+        </label>
+      </div>
+    </section>
+
+    <section class="mt-8">
+      <div class="mb-5 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-black text-white">App Catalog</h2>
+          <p id="resultCount" class="mt-1 text-sm text-zinc-400"></p>
+        </div>
+        <p class="hidden text-right text-xs text-zinc-500 sm:block">Cards are generated from <code class="text-sky-300">appList</code>.</p>
+      </div>
+      <div id="appGrid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+      <div id="emptyState" class="hidden rounded-lg border border-dashed border-white/15 bg-white/[0.03] p-10 text-center text-zinc-400">
+        条件に一致するアプリがありません。
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 px-5 py-8 text-sm text-zinc-500 sm:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; <span id="year"></span> ShouGames. All rights reserved.</p>
+      <p>Support pages: <a class="text-sky-300 hover:text-sky-200" href="./privacy.html">Privacy Policy</a> / <a class="text-sky-300 hover:text-sky-200" href="./terms.html">Terms</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const categories = [
+      'すべて',
+      '身体性・五感',
+      'パズル・脳トレ',
+      '1タップアクション',
+      '運・ボードゲーム',
+      '行動ログ',
+      'ミニマルツール'
+    ];
+
+    const appList = [
+      {
+        no: '001',
+        category: '身体性・五感',
+        name: '体内時計ジャストタップ',
+        description: '画面を見ずに指定秒数ぴったりでタップするゲーム。',
+        tags: ['#体内時計', '#SQLiteログ'],
+        status: 'ready'
+      },
+      {
+        no: '002',
+        category: '身体性・五感',
+        name: '限界まばたき我慢ログ',
+        description: '自己申告でまばたきを我慢できた時間を記録・グラフ化。',
+        tags: ['#自己数値化', '#SQLite連携'],
+        status: 'ready'
+      },
+      {
+        no: '003',
+        category: '身体性・五感',
+        name: '一瞬の残像カラーマッチ',
+        description: '一瞬だけ見た色を記憶し、RGBスライダーで再現する知覚ゲーム。',
+        tags: ['#色彩知覚', '#RGB'],
+        status: 'ready'
+      },
+      {
+        no: '004',
+        category: '身体性・五感',
+        name: 'テンポ・キープ・シェイク',
+        description: '基準テンポを覚え、同じリズムで端末をシェイクするBPM感覚テスト。',
+        tags: ['#BPM', '#センサー'],
+        status: 'ready'
+      },
+      {
+        no: '005',
+        category: '身体性・五感',
+        name: 'ブラインド・バランス持続',
+        description: '端末の傾きを頼りに、仮想ボールを落とさず保つバランス計測。',
+        tags: ['#加速度センサー', '#バランス'],
+        status: 'ready'
+      },
+      {
+        no: '006',
+        category: '身体性・五感',
+        name: '音程当てピッチマッチ',
+        description: '基準音を聞いたあと、同じ音程だと思う周波数を手で合わせる。',
+        tags: ['#音感', '#Hz'],
+        status: 'ready'
+      },
+      {
+        no: '007',
+        category: '身体性・五感',
+        name: '指先タップ速度測定',
+        description: '10秒間で何回タップできるかを測り、平均速度や最高密度を記録。',
+        tags: ['#連打', '#反射'],
+        status: 'ready'
+      },
+      {
+        no: '008',
+        category: '身体性・五感',
+        name: '文字サイズ知覚テスト',
+        description: '目盛りなしで指定サイズに合わせ、実寸とのズレ率を測定する。',
+        tags: ['#サイズ知覚', '#ピンチ操作'],
+        status: 'ready'
+      },
+      {
+        no: '009',
+        category: '身体性・五感',
+        name: '左右同時シンクロタップ',
+        description: '左右の指で同時にタップし、着地時間のズレをミリ秒単位で見る。',
+        tags: ['#マルチタッチ', '#同時性'],
+        status: 'ready'
+      },
+      {
+        no: '010',
+        category: '身体性・五感',
+        name: '視野角ギリギリ認知',
+        description: '中央を見つめたまま、画面端に一瞬出る数字を周辺視野で読む。',
+        tags: ['#周辺視野', '#知覚'],
+        status: 'ready'
+      }
+
+      // Add the remaining 90 apps with the same shape:
+      // {
+      //   no: '021',
+      //   category: 'パズル・脳トレ',
+      //   name: '2つの数字足し算パズル',
+      //   description: '画面に並ぶ数字から、足して「10」になる組み合わせを消す。',
+      //   tags: ['#脳トレ', '#極小ルール'],
+      //   status: 'soon'
+      // }
+    ];
+
+    let activeCategory = 'すべて';
+
+    const filterBar = document.getElementById('filterBar');
+    const searchInput = document.getElementById('searchInput');
+    const appGrid = document.getElementById('appGrid');
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
+
+    function init() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderFilters();
+      renderCards();
+      searchInput.addEventListener('input', renderCards);
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = categories.map(category => `
+        <button
+          type="button"
+          data-category="${category}"
+          class="filter-btn shrink-0 rounded-lg border px-3 py-2 text-sm font-bold transition ${category === activeCategory ? 'border-emerald-300 bg-emerald-300 text-[#0d1117]' : 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-sky-300/60 hover:text-sky-200'}"
+        >
+          ${category}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.filter-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          activeCategory = button.dataset.category;
+          renderFilters();
+          renderCards();
+        });
+      });
+    }
+
+    function renderCards() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = appList.filter(app => {
+        const categoryMatch = activeCategory === 'すべて' || app.category === activeCategory;
+        const haystack = `${app.no} ${app.category} ${app.name} ${app.description} ${app.tags.join(' ')}`.toLowerCase();
+        return categoryMatch && haystack.includes(keyword);
+      });
+
+      resultCount.textContent = `${filtered.length} / ${appList.length} apps`;
+      emptyState.classList.toggle('hidden', filtered.length !== 0);
+
+      appGrid.innerHTML = filtered.map((app, index) => `
+        <article
+          class="group rounded-lg border border-white/10 bg-white/[0.045] p-5 shadow-2xl shadow-black/20 opacity-0 translate-y-3 transition duration-300 hover:-translate-y-1 hover:border-sky-300/40"
+          style="animation: cardIn 360ms ease ${Math.min(index * 45, 360)}ms forwards;"
+        >
+          <div class="mb-4 flex items-start justify-between gap-4">
+            <span class="rounded-md border border-sky-300/25 bg-sky-300/10 px-2.5 py-1 font-mono text-xs font-black text-sky-200">${app.no}</span>
+            <span class="rounded-full border border-white/10 px-2.5 py-1 text-xs text-zinc-400">${app.category}</span>
+          </div>
+          <h3 class="text-xl font-black leading-tight text-white">${app.name}</h3>
+          <p class="mt-3 min-h-12 text-sm leading-6 text-zinc-300">${app.description}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            ${app.tags.map(tag => `<span class="rounded-md bg-emerald-300/10 px-2 py-1 text-xs font-semibold text-emerald-200">${tag}</span>`).join('')}
+          </div>
+          <button
+            type="button"
+            class="mt-6 w-full rounded-lg border px-4 py-3 text-sm font-black transition ${app.status === 'ready' ? 'border-emerald-300 bg-emerald-300 text-[#0d1117] hover:bg-emerald-200' : 'border-white/10 bg-white/[0.03] text-zinc-400'}"
+            ${app.status === 'ready' ? '' : 'disabled'}
+          >
+            ${app.status === 'ready' ? 'プロトタイプ版でプレイ可能' : 'Coming Soon'}
+          </button>
+        </article>
+      `).join('');
+    }
+
+    init();
+  </script>
+
+  <style>
+    @keyframes cardIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</body>
+</html>
